@@ -1,0 +1,102 @@
+.app-navbar {
+  /* Ion toolbar inside Shadow DOM reads these CSS variables */
+  --background: color-mix(in oklab, var(--app-bg) 70%, transparent);
+  --color: var(--main-text);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+  color: var(--main-text);
+}
+.dark .app-navbar {
+  --background: rgba(10,14,26,0.55);
+  --nav-accent: #2563eb; /* blue for active state in dark theme */
+}
+.light .app-navbar {
+  /* Сделаем фон более плотным в светлой теме для лучшей читаемости */
+  --background: rgba(255,255,255,0.96);
+  --color: #0f172a; /* чуть темнее для лучшей контрастности */
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  --nav-accent: #2563eb; /* blue-600 for active state */
+}
+
+/* Inner container spacing */
+.app-navbar .nav-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+/* Icon/text colors via variables to support both themes */
+.nav-button .nav-icon {
+  color: var(--main-text);
+  opacity: 0.6;
+  transition: transform .25s ease, opacity .25s ease, color .25s ease;
+}
+.light .nav-button .nav-icon { opacity: 0.85; }
+.nav-button.nav-active .nav-icon {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.nav-button .nav-label {
+  color: var(--main-text);
+  opacity: 0.75;
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity .2s ease, color .2s ease;
+}
+.light .nav-button .nav-label { opacity: 0.9; }
+.nav-button.nav-active .nav-label {
+  opacity: 1;
+}
+
+/* Blue accent for active button in light theme */
+.light .app-navbar .nav-button.nav-active .nav-icon,
+.light .app-navbar .nav-button.nav-active .nav-label {
+  color: var(--nav-accent);
+}
+.light .app-navbar .nav-button.nav-active .nav-indicator {
+  background: var(--nav-accent);
+}
+.light .app-navbar .nav-button.nav-active .hit-area {
+  background: color-mix(in srgb, var(--nav-accent) 14%, transparent);
+}
+
+/* Dark theme: make active item blue as well */
+.dark .app-navbar .nav-button .nav-icon,
+.dark .app-navbar .nav-button .nav-label { transition: color .2s ease; }
+.dark .app-navbar .nav-button.nav-active .nav-icon,
+.dark .app-navbar .nav-button.nav-active .nav-label { color: var(--nav-accent); }
+.dark .app-navbar .nav-button.nav-active .nav-indicator { background: var(--nav-accent); }
+.dark .app-navbar .nav-button.nav-active .hit-area { background: color-mix(in srgb, var(--nav-accent) 20%, transparent); }
+
+/* Active indicator pill */
+.nav-indicator {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+/* Reduce iOS-like tap target jumpiness */
+.nav-button .hit-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 20px;
+  border-radius: 16px;
+  transition: transform .2s ease, background .2s ease;
+}
+.light .nav-button .hit-area:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.nav-button.nav-active .hit-area {
+  transform: translateY(-1px);
+}

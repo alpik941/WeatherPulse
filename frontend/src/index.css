@@ -1,0 +1,93 @@
+@import "@ionic/react/css/core.css";
+@import "@ionic/react/css/normalize.css";
+@import "@ionic/react/css/structure.css";
+@import "@ionic/react/css/typography.css";
+@import "@ionic/react/css/padding.css";
+@import "@ionic/react/css/float-elements.css";
+@import "@ionic/react/css/text-alignment.css";
+@import "@ionic/react/css/text-transformation.css";
+@import "@ionic/react/css/flex-utils.css";
+@import "@ionic/react/css/display.css";
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+@import "leaflet/dist/leaflet.css";
+
+/* Leaflet assets fallback: переопределяем пути на data URI, чтобы убрать предупреждения об отсутствующих images/*.png.
+	 При необходимости заменить на реальные ассеты в frontend/public/images. */
+.leaflet-control-layers-toggle {
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAAD///////////////////////////////////////////////////////////////////8R83kuAAAAD3RSTlMAAQIDBAUGBwgJCgsMDQ4PjWZ0AAAAPklEQVQYlWNgIBIwYGBgYGBEYmBgYGSgAowMjEwMDAxC0wMDAwMTAwQw0GJgYFBgY2BiYGBgYwYGBkYGBg4AABJwwFruvXRawAAAABJRU5ErkJggg==);
+}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAAD///////////////////////////////////////////////////////////////////8R83kuAAAAD3RSTlMAAQIDBAUGBwgJCgsMDQ4PjWZ0AAAAPklEQVQYlWNgIBIwYGBgYGBEYmBgYGSgAowMjEwMDAxC0wMDAwMTAwQw0GJgYFBgY2BiYGBgYwYGBkYGBg4AABJwwFruvXRawAAAABJRU5ErkJggg==);
+}
+.leaflet-container .leaflet-marker-icon,
+.leaflet-container .leaflet-marker-shadow {
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAQCAYAAADJViUEAAAAVUlEQVQ4jWNgGAWjYBSMglEwCkb///9fBmQDEwMDA8OzgfiAmRDFwACiKpA1EM0gWkGqg2QxSBbgapBqgPUjNIFpDNIJpBpgGoHmA2RANUD0g1QPSDTAMQAAFr4RCnUSv4oAAAAASUVORK5CYII=);
+}
+
+
+/* Скопировано из корневого src/index.css для миграции */
+html.light .recommendation-card .rec-main,
+html[data-theme="light"] .recommendation-card .rec-main,
+body.light .recommendation-card .rec-main,
+body[data-theme="light"] .recommendation-card .rec-main { color: #18181b; }
+html.light .recommendation-card .hour-temp,
+html[data-theme="light"] .recommendation-card .hour-temp,
+body.light .recommendation-card .hour-temp,
+body[data-theme="light"] .recommendation-card .hour-temp { color: #18181b !important; font-weight: 600 !important; }
+html.light .recommendation-card,
+html[data-theme="light"] .recommendation-card,
+body.light .recommendation-card,
+body[data-theme="light"] .recommendation-card { color: #18181b; }
+html.light .recommendation-card .hour-time,
+html[data-theme="light"] .recommendation-card .hour-time,
+body.light .recommendation-card .hour-time,
+body[data-theme="light"] .recommendation-card .hour-time { color: var(--muted); }
+html.dark .recommendation-card,
+html[data-theme="dark"] .recommendation-card,
+body.dark .recommendation-card,
+body[data-theme="dark"] .recommendation-card { color: var(--text-primary); }
+html.dark .recommendation-card .secondary,
+html[data-theme="dark"] .recommendation-card .secondary,
+body.dark .recommendation-card .secondary,
+body[data-theme="dark"] .recommendation-card .secondary { color: var(--muted); }
+.recommendation-card { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: var(--shadow-md); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.forecast-day-card { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: var(--shadow-md); }
+:root { --app-bg-1: #0a0e1a; --app-bg-2: #0f1420; --card-bg: rgba(255, 255, 255, 0.03); --card-bg-hover: rgba(255, 255, 255, 0.08); --accent-blue: #3b82f6; --accent-purple: #8b5cf6; --accent-pink: #ec4899; --accent-cyan: #06b6d4; --text-primary: #f8fafc; --text-secondary: #cbd5e1; --muted: #94a3b8; --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1); --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1); --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2); --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.3); --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3); }
+html, body, #root, ion-app, ion-content, .ion-page { height: 100%; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.dark { --ion-background-color: #0a0e1a; --ion-background: linear-gradient(180deg, #0a0e1a 0%, #0f1420 100%); --ion-text-color: #f8fafc; --ion-toolbar-background: transparent; --ion-card-background: rgba(255, 255, 255, 0.03); }
+.dark ion-content { --background: linear-gradient(180deg, #0a0e1a 0%, #0f1420 100%); }
+.light { --ion-background-color: #f0f4f8; --ion-background: linear-gradient(180deg, #f0f4f8 0%, #e6ecf2 100%); --ion-text-color: #1a1a1a; --ion-toolbar-background: #ffffff; --ion-card-background: #ffffff; }
+.light ion-content { --background: linear-gradient(180deg, #f0f4f8 0%, #e6ecf2 100%); }
+.dark .weather-widget { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(236, 72, 153, 0.1) 100% ); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg), var(--shadow-glow); border-radius: 24px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.dark .weather-widget:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg), 0 0 30px rgba(59, 130, 246, 0.4); }
+.light .weather-widget { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.1); box-shadow: var(--shadow-md); border-radius: 24px; }
+.hourly-strip { display: flex; gap: 12px; padding: 16px; overflow-x: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.hourly-strip::-webkit-scrollbar { display: none; }
+.dark .hour-item { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 16px 12px; min-width: 80px; box-shadow: var(--shadow-md); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.dark .hour-item:hover { background: var(--card-bg-hover); transform: scale(1.05); box-shadow: var(--shadow-lg); }
+.dark .hour-item.active { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.3) 50%, rgba(236, 72, 153, 0.3) 100% ); border: 1px solid rgba(59, 130, 246, 0.5); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3); transform: scale(1.08); }
+.light .hour-item { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: var(--shadow-sm); border-radius: 16px; }
+.light .hour-item.active { border: 2px solid var(--accent-blue); box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2); }
+.hour-time { font-size: 0.75rem; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+.hour-icon { margin: 8px 0; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2)); }
+.hour-temp { font-size: 1.125rem; font-weight: 700; color: var(--text-primary); }
+.hour-rain { display: flex; flex-direction: column; align-items: center; margin-top: 12px; gap: 4px; }
+.hour-rain .bar { width: 8px; border-radius: 4px; background: linear-gradient(180deg, #60a5fa, #3b82f6); transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4); }
+.hour-rain .val { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+.forecast-list { display: flex; gap: 16px; padding: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.dark .forecast-card { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-md); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+.dark .forecast-card:hover { background: var(--card-bg-hover); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.dark .forecast-card.selected { background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100% ); border: 2px solid var(--accent-blue); box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3); }
+.light .forecast-card { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.1); box-shadow: var(--shadow-sm); border-radius: 20px; }
+.light .forecast-card.selected { border: 2px solid var(--accent-blue); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2); }
+.forecast-card.hourly-card { width: 108px; min-width: 108px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 12px; overflow: hidden; }
+.forecast-card.hourly-card .hour-time { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.forecast-card.hourly-card .hour-icon { width: 44px; height: 44px; margin: 2px 0; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.3)); }
+.forecast-card.hourly-card .hour-temp { font-size: 1.1rem; font-weight: 700; }
+.forecast-card.hourly-card .rain-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 999px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; font-size: 0.7rem; font-weight: 600; max-width: 100%; white-space: nowrap; }
+.forecast-card.hourly-card .rain-chip .icon { width: 14px; height: 14px; }
+.forecast-card.hourly-card .chips { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.forecast-card.hourly-card .wind-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 999px; background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.35); color: #67e8f9; font-size: 0.7rem; font-weight: 600; max-width: 100%; white-space: nowrap; }
+.forecast-card.hourly-card .wind-chip { flex-direction: column; align-items: flex-start; line-height: 1.1; padding: 4px 12px; min-width: 60px; }
+.forecast-card.hourly-card .wind-chip .compass { opacity: 0.85; font-size: 11px; }

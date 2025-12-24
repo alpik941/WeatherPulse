@@ -1,0 +1,11 @@
+/* About page specific theming */
+
+/* Light theme: make page background even lighter and keep cards soft */
+.light .about-page ion-content {
+  --background: #f8fafc; /* slate-50 */
+}
+.light .about-page ion-card {
+  --background: #ffffff; /* pure white card */
+}
+
+/* Dark theme: leave defaults (no change) */

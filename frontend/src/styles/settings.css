@@ -1,0 +1,67 @@
+/* Settings page specific styles */
+
+/* Default (light) theme: soft gray card background */
+.settings-page ion-card {
+  /* Ionic card uses this variable inside Shadow DOM */
+  --background: var(--settings-card-bg, #f3f4f6);
+}
+
+/* Light theme override */
+.light .settings-page,
+[data-theme="light"] .settings-page {
+  --settings-card-bg: #f3f4f6; /* gray-100 */
+}
+
+/* Dark theme override */
+.dark .settings-page,
+[data-theme="dark"] .settings-page {
+  --settings-card-bg: #1f2937; /* gray-800 */
+}
+
+/* Improve text contrast ONLY in light theme */
+.light .settings-page,
+[data-theme="light"] .settings-page {
+  --settings-text: #0f172a; /* slate-900 */
+  --settings-accent: #2563eb; /* blue-600 */
+}
+
+/* Apply darker text inside cards and items (Shadow DOM safe where possible) */
+.light .settings-page ion-card { --color: var(--settings-text); }
+.light .settings-page ion-item { 
+  --color: var(--settings-text);
+  --background: #e5e7eb; /* slate-200 — lighten item row background */
+  --highlight-color-focused: var(--settings-accent);
+  --highlight-color-valid: var(--settings-accent);
+}
+
+/* Segment button labels (un/checked) */
+.light .settings-page ion-segment-button {
+  --color: var(--settings-text);
+  --color-checked: var(--settings-accent);
+}
+
+/* Segment active indicator color */
+.light .settings-page ion-segment {
+  --indicator-color: var(--settings-accent);
+}
+
+/* Regular DOM text elements inside the page */
+.light .settings-page h2,
+.light .settings-page h3,
+.light .settings-page p,
+.light .settings-page label,
+.light .settings-page .label,
+.light .settings-page span { color: var(--settings-text); }
+
+/* Inputs */
+.light .settings-page ion-input {
+  --color: var(--settings-text);
+  --background: transparent; /* use ion-item background */
+  --placeholder-color: #6b7280; /* slate-500 */
+}
+
+/* Toggle checked color */
+.light .settings-page ion-toggle {
+  --handle-background-checked: var(--settings-accent);
+  --background-checked: color-mix(in srgb, var(--settings-accent) 35%, transparent);
+}

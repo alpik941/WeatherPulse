@@ -1,0 +1,33 @@
+:root {
+	/* Light theme (default) */
+	--main-text: #18181b;
+	--card-bg: #ffffff;
+	--app-bg: #f0f4f8;
+	--glass-border: rgba(0,0,0,0.1);
+	--ion-background-color: var(--app-bg);
+	--ion-text-color: var(--main-text);
+}
+
+/* Explicit light toggle support */
+.light, [data-theme="light"] {
+	--main-text: #18181b;
+	--card-bg: #ffffff;
+	--app-bg: #f0f4f8;
+	--glass-border: rgba(0,0,0,0.1);
+	--ion-background-color: var(--app-bg);
+	--ion-text-color: var(--main-text);
+}
+
+/* Dark theme matches useTheme(), which toggles class on :root */
+.dark, [data-theme="dark"] {
+	--main-text: #f3f4f6;
+	--card-bg: #0f1420;
+	--app-bg: #0a0e1a;
+	--glass-border: rgba(255,255,255,0.12);
+	--ion-background-color: var(--app-bg);
+	--ion-text-color: var(--main-text);
+}
+
+/* Optional global fallbacks (kept commented to avoid double-including Tailwind) */
+/* @import "tailwindcss";
+@import "leaflet/dist/leaflet.css"; */

@@ -1,0 +1,63 @@
+/* Global text color fallback */
+html, body {
+	color: var(--main-text);
+	background: var(--ion-background-color);
+}
+
+/* Generic surface card */
+.forecast-card {
+	background: var(--card-bg);
+	color: var(--main-text);
+	border: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+	border-radius: 16px;
+}
+
+/* Horizontal forecast list container */
+.forecast-list {
+	display: flex;
+	gap: 12px;
+	overflow-x: auto;
+	scroll-behavior: smooth;
+}
+
+/* Hourly items */
+.hourly-card {
+	background: var(--card-bg);
+	color: var(--main-text);
+	border: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+	border-radius: 12px;
+	padding: 10px 12px;
+}
+.hourly-card.selected {
+	outline: 2px solid var(--accent, #1e40af);
+}
+
+.hour-time { color: var(--main-text); opacity: 0.9; font-size: 12px; }
+.hour-temp { color: var(--main-text); font-weight: 700; }
+
+.chips { display: flex; gap: 8px; margin-top: 6px; }
+.rain-chip, .wind-chip {
+	background: rgba(127,127,127,0.08);
+	color: var(--main-text);
+	border: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+	border-radius: 999px;
+	padding: 2px 8px;
+	font-size: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.rain-chip .icon { width: 14px; height: 14px; }
+
+/* Make wind chip content split in two lines: speed (top) and direction (bottom) */
+.wind-chip {
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1.1;
+	padding: 4px 12px; /* more horizontal breathing room */
+	min-width: 60px;
+}
+.wind-chip .compass {
+	opacity: 0.85;
+	font-size: 11px;
+}
